@@ -2,7 +2,6 @@ import Link from 'next/link';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Wrench, Layers, Circle, Cylinder } from 'lucide-react';
 import type { ReactNode } from 'react';
-import { AdminPanel } from '@/components/admin/AdminPanel';
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
 
@@ -57,7 +56,6 @@ const CategoryCard = ({ category }: { category: Category }) => (
 export default function Home() {
   return (
     <>
-      <AdminPanel />
       <Header />
       <main className="flex-grow">
         <div className="container mx-auto px-4 py-12 sm:px-6 lg:px-8">

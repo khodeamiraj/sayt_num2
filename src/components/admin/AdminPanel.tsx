@@ -305,8 +305,6 @@ export function AdminPanel() {
       }
   }
 
-  if (isMobile) return null;
-
   if (showLogin && !isLoggedIn) {
     return (
       <div className="fixed inset-0 bg-background/80 backdrop-blur-sm z-50 flex items-center justify-center">
@@ -358,12 +356,10 @@ export function AdminPanel() {
 
   return (
     <>
-      <div className="fixed top-4 left-4 z-40">
-        <Button onClick={handlePanelToggle} size="icon" variant="outline">
-           {isLoggedIn ? <PanelLeft className="h-5 w-5" /> : <Settings className="h-5 w-5" />}
-        </Button>
-      </div>
-     {isLoggedIn && (
+      <Button onClick={handlePanelToggle} size="icon" variant="ghost" className="relative">
+         {isLoggedIn ? <PanelLeft className="h-6 w-6" /> : <Settings className="h-6 w-6" />}
+      </Button>
+     {isLoggedIn && !isMobile && (
        <Sidebar side="left" collapsible="icon" variant="floating">
         <SidebarHeader>
           <div className="flex items-center gap-2">
@@ -420,9 +416,9 @@ export function AdminPanel() {
       </Sidebar>
      )}
 
-      {isLoggedIn && open && (
+      {isLoggedIn && open && !isMobile && (
         <main
-            className={`transition-all duration-300 ease-in-out ${
+            className={`fixed inset-0 z-30 transition-all duration-300 ease-in-out ${
             open ? 'mr-0 md:mr-[18rem]' : 'mr-0 md:mr-16'
             } flex-grow`}
         >
