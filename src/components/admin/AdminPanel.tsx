@@ -19,6 +19,7 @@ import {
   DollarSign,
   ShieldCheck,
   LogOut,
+  PanelLeft,
 } from 'lucide-react';
 import { Button } from '../ui/button';
 import {
@@ -42,7 +43,7 @@ import type { Product } from '@/lib/types';
 import { Badge } from '../ui/badge';
 import { Label } from '../ui/label';
 import { useToast } from '@/hooks/use-toast';
-import { Alert, AlertDescription, AlertTitle } from '../ui/alert';
+import { Alert, AlertDescription } from '../ui/alert';
 
 const orders = [
   { id: 'ORD001', customer: 'علی احمدی', total: 1200000, status: 'تکمیل شده' },
@@ -270,11 +271,11 @@ function SecurityContent({
   );
 }
 
-
 export function AdminPanel() {
   const { isMobile, open, setOpen } = useSidebar();
   const [activeView, setActiveView] = useState('dashboard');
   const [isLoggedIn, setIsLoggedIn] = useState(false);
+  const [showLogin, setShowLogin] = useState(false);
   const [credentials, setCredentials] = useState({ user: 'admin', pass: 'admin55161' });
   const [loginAttempt, setLoginAttempt] = useState({ user: '', pass: '' });
   const [error, setError] = useState('');
@@ -283,7 +284,9 @@ export function AdminPanel() {
     e.preventDefault();
     if (loginAttempt.user === credentials.user && loginAttempt.pass === credentials.pass) {
       setIsLoggedIn(true);
+      setShowLogin(false);
       setError('');
+      if(!isMobile) setOpen(true);
     } else {
       setError('نام کاربری یا رمز عبور اشتباه است.');
     }
@@ -294,9 +297,17 @@ export function AdminPanel() {
     setOpen(false);
   }
 
+  const handlePanelToggle = () => {
+      if (!isLoggedIn) {
+          setShowLogin(true);
+      } else {
+          setOpen(!open);
+      }
+  }
+
   if (isMobile) return null;
 
-  if (!isLoggedIn) {
+  if (showLogin && !isLoggedIn) {
     return (
       <div className="fixed inset-0 bg-background/80 backdrop-blur-sm z-50 flex items-center justify-center">
         <Card className="w-full max-w-sm">
@@ -335,6 +346,9 @@ export function AdminPanel() {
               <Button type="submit" className="w-full">
                 ورود
               </Button>
+              <Button type="button" variant="outline" className="w-full" onClick={() => setShowLogin(false)}>
+                انصراف
+              </Button>
             </form>
           </CardContent>
         </Card>
@@ -342,15 +356,15 @@ export function AdminPanel() {
     );
   }
 
-
   return (
     <>
       <div className="fixed top-4 left-4 z-50">
-        <Button onClick={() => setOpen(!open)} size="icon" variant="outline">
-          <Settings className="h-5 w-5" />
+        <Button onClick={handlePanelToggle} size="icon" variant="outline">
+           {isLoggedIn ? <PanelLeft className="h-5 w-5" /> : <Settings className="h-5 w-5" />}
         </Button>
       </div>
-      <Sidebar side="left" collapsible="icon" variant="floating">
+     {isLoggedIn && (
+       <Sidebar side="left" collapsible="icon" variant="floating">
         <SidebarHeader>
           <div className="flex items-center gap-2">
             <SidebarTrigger className="text-foreground" />
@@ -404,20 +418,21 @@ export function AdminPanel() {
           </SidebarMenu>
         </SidebarHeader>
       </Sidebar>
+     )}
 
-      <main
-        className={`transition-all duration-300 ease-in-out ${
-          open ? 'mr-0 md:mr-[18rem]' : 'mr-0 md:mr-16'
-        } flex-grow`}
-      >
-        <div
-          className={`bg-muted/40 p-8 min-h-screen ${open ? '' : 'hidden'}`}
+      {isLoggedIn && open && (
+        <main
+            className={`transition-all duration-300 ease-in-out ${
+            open ? 'mr-0 md:mr-[18rem]' : 'mr-0 md:mr-16'
+            } flex-grow`}
         >
-          {activeView === 'dashboard' && <DashboardContent />}
-          {activeView === 'prices' && <PriceManagementContent />}
-          {activeView === 'security' && <SecurityContent credentials={credentials} setCredentials={setCredentials} />}
-        </div>
-      </main>
+            <div className={`bg-muted/40 p-8 min-h-screen`}>
+            {activeView === 'dashboard' && <DashboardContent />}
+            {activeView === 'prices' && <PriceManagementContent />}
+            {activeView === 'security' && <SecurityContent credentials={credentials} setCredentials={setCredentials} />}
+            </div>
+        </main>
+      )}
     </>
   );
 }

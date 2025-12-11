@@ -8,7 +8,7 @@ export function Header() {
         <Link href="/" className="text-2xl font-headline font-bold text-primary">
           فروشگاه ایده ال قطعه موتور
         </Link>
-        <nav>
+        <nav className="flex items-center gap-2">
           <CartSheet />
         </nav>
       </div>
