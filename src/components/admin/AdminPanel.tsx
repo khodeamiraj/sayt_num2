@@ -271,8 +271,19 @@ function SecurityContent({
   );
 }
 
+const AdminContent = ({ activeView, credentials, setCredentials }: { activeView: string, credentials: any, setCredentials: any }) => {
+  return (
+    <div className="bg-muted/40 p-4 sm:p-8 min-h-screen">
+      {activeView === 'dashboard' && <DashboardContent />}
+      {activeView === 'prices' && <PriceManagementContent />}
+      {activeView === 'security' && <SecurityContent credentials={credentials} setCredentials={setCredentials} />}
+    </div>
+  );
+};
+
+
 export function AdminPanel() {
-  const { isMobile, open, setOpen } = useSidebar();
+  const { isMobile, open, setOpen, openMobile, setOpenMobile } = useSidebar();
   const [activeView, setActiveView] = useState('dashboard');
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [showLogin, setShowLogin] = useState(false);
@@ -286,7 +297,11 @@ export function AdminPanel() {
       setIsLoggedIn(true);
       setShowLogin(false);
       setError('');
-      if(!isMobile) setOpen(true);
+      if(isMobile) {
+        setOpenMobile(true);
+      } else {
+        setOpen(true);
+      }
     } else {
       setError('نام کاربری یا رمز عبور اشتباه است.');
     }
@@ -294,20 +309,28 @@ export function AdminPanel() {
 
   const handleLogout = () => {
     setIsLoggedIn(false);
-    setOpen(false);
+    if(isMobile) {
+      setOpenMobile(false);
+    } else {
+      setOpen(false);
+    }
   }
 
   const handlePanelToggle = () => {
       if (!isLoggedIn) {
           setShowLogin(true);
       } else {
+        if(isMobile) {
+          setOpenMobile(!openMobile);
+        } else {
           setOpen(!open);
+        }
       }
   }
 
   if (showLogin && !isLoggedIn) {
     return (
-      <div className="fixed inset-0 bg-background/80 backdrop-blur-sm z-50 flex items-center justify-center">
+      <div className="fixed inset-0 bg-background/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
         <Card className="w-full max-w-sm">
           <CardHeader>
             <CardTitle className="text-2xl text-center">ورود به پنل مدیریت</CardTitle>
@@ -353,14 +376,9 @@ export function AdminPanel() {
       </div>
     );
   }
-
-  return (
-    <>
-      <Button onClick={handlePanelToggle} size="icon" variant="ghost" className="relative">
-         {isLoggedIn ? <PanelLeft className="h-6 w-6" /> : <Settings className="h-6 w-6" />}
-      </Button>
-     {isLoggedIn && !isMobile && (
-       <Sidebar side="left" collapsible="icon" variant="floating">
+  
+  const AdminSidebarContent = (
+      <>
         <SidebarHeader>
           <div className="flex items-center gap-2">
             <SidebarTrigger className="text-foreground" />
@@ -413,6 +431,17 @@ export function AdminPanel() {
             </SidebarMenuItem>
           </SidebarMenu>
         </SidebarHeader>
+      </>
+  );
+
+  return (
+    <>
+      <Button onClick={handlePanelToggle} size="icon" variant="ghost" className="relative">
+         {isLoggedIn ? <PanelLeft className="h-6 w-6" /> : <Settings className="h-6 w-6" />}
+      </Button>
+     {isLoggedIn && (
+       <Sidebar side="left" collapsible={isMobile ? "offcanvas" : "icon"} variant="floating">
+        {AdminSidebarContent}
       </Sidebar>
      )}
 
@@ -422,12 +451,14 @@ export function AdminPanel() {
             open ? 'mr-0 md:mr-[18rem]' : 'mr-0 md:mr-16'
             } flex-grow`}
         >
-            <div className={`bg-muted/40 p-8 min-h-screen`}>
-            {activeView === 'dashboard' && <DashboardContent />}
-            {activeView === 'prices' && <PriceManagementContent />}
-            {activeView === 'security' && <SecurityContent credentials={credentials} setCredentials={setCredentials} />}
-            </div>
+          <AdminContent activeView={activeView} credentials={credentials} setCredentials={setCredentials} />
         </main>
+      )}
+      
+      {isLoggedIn && isMobile && openMobile && (
+         <div className="fixed inset-0 z-40 bg-background overflow-y-auto">
+             <AdminContent activeView={activeView} credentials={credentials} setCredentials={setCredentials} />
+         </div>
       )}
     </>
   );
