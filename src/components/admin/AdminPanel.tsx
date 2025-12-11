@@ -358,7 +358,7 @@ export function AdminPanel() {
 
   return (
     <>
-      <div className="fixed top-4 left-4 z-50">
+      <div className="fixed top-4 left-4 z-40">
         <Button onClick={handlePanelToggle} size="icon" variant="outline">
            {isLoggedIn ? <PanelLeft className="h-5 w-5" /> : <Settings className="h-5 w-5" />}
         </Button>
