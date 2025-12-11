@@ -80,8 +80,10 @@ export function CartSheet() {
                 <span>جمع کل:</span>
                 <span>{formatPrice(totalPrice)}</span>
               </div>
-              <Button size="lg" className="w-full bg-accent hover:bg-accent/90">
-                ادامه و تسویه حساب
+              <Button asChild size="lg" className="w-full bg-accent hover:bg-accent/90" onClick={() => setIsCartOpen(false)}>
+                <Link href="/checkout">
+                  ادامه و تسویه حساب
+                </Link>
               </Button>
             </SheetFooter>
           </>
