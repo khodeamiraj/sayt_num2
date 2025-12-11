@@ -17,6 +17,8 @@ import {
   Settings,
   Users,
   DollarSign,
+  ShieldCheck,
+  LogOut,
 } from 'lucide-react';
 import { Button } from '../ui/button';
 import {
@@ -38,6 +40,9 @@ import { Input } from '../ui/input';
 import { products as initialProducts } from '@/lib/products';
 import type { Product } from '@/lib/types';
 import { Badge } from '../ui/badge';
+import { Label } from '../ui/label';
+import { useToast } from '@/hooks/use-toast';
+import { Alert, AlertDescription, AlertTitle } from '../ui/alert';
 
 const orders = [
   { id: 'ORD001', customer: 'علی احمدی', total: 1200000, status: 'تکمیل شده' },
@@ -212,11 +217,131 @@ function PriceManagementContent() {
   );
 }
 
+function SecurityContent({
+  credentials,
+  setCredentials,
+}: {
+  credentials: { user: string; pass: string };
+  setCredentials: (creds: { user: string; pass: string }) => void;
+}) {
+  const [newUsername, setNewUsername] = useState(credentials.user);
+  const [newPassword, setNewPassword] = useState('');
+  const { toast } = useToast();
+
+  const handleSave = () => {
+    setCredentials({ user: newUsername, pass: newPassword || credentials.pass });
+    setNewPassword('');
+    toast({
+      title: 'موفقیت',
+      description: 'نام کاربری و رمز عبور با موفقیت به‌روزرسانی شد.',
+    });
+  };
+
+  return (
+    <Card>
+      <CardHeader>
+        <CardTitle>تنظیمات امنیتی</CardTitle>
+        <CardDescription>
+          نام کاربری و رمز عبور خود را در این بخش تغییر دهید.
+        </CardDescription>
+      </CardHeader>
+      <CardContent className="space-y-4">
+        <div className="space-y-2">
+          <Label htmlFor="username">نام کاربری جدید</Label>
+          <Input
+            id="username"
+            value={newUsername}
+            onChange={(e) => setNewUsername(e.target.value)}
+          />
+        </div>
+        <div className="space-y-2">
+          <Label htmlFor="password">رمز عبور جدید</Label>
+          <Input
+            id="password"
+            type="password"
+            value={newPassword}
+            onChange={(e) => setNewPassword(e.target.value)}
+            placeholder="برای تغییر، رمز جدید را وارد کنید"
+          />
+        </div>
+        <Button onClick={handleSave}>ذخیره تغییرات</Button>
+      </CardContent>
+    </Card>
+  );
+}
+
+
 export function AdminPanel() {
   const { isMobile, open, setOpen } = useSidebar();
   const [activeView, setActiveView] = useState('dashboard');
-  
+  const [isLoggedIn, setIsLoggedIn] = useState(false);
+  const [credentials, setCredentials] = useState({ user: 'admin', pass: 'admin55161' });
+  const [loginAttempt, setLoginAttempt] = useState({ user: '', pass: '' });
+  const [error, setError] = useState('');
+
+  const handleLogin = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (loginAttempt.user === credentials.user && loginAttempt.pass === credentials.pass) {
+      setIsLoggedIn(true);
+      setError('');
+    } else {
+      setError('نام کاربری یا رمز عبور اشتباه است.');
+    }
+  };
+
+  const handleLogout = () => {
+    setIsLoggedIn(false);
+    setOpen(false);
+  }
+
   if (isMobile) return null;
+
+  if (!isLoggedIn) {
+    return (
+      <div className="fixed inset-0 bg-background/80 backdrop-blur-sm z-50 flex items-center justify-center">
+        <Card className="w-full max-w-sm">
+          <CardHeader>
+            <CardTitle className="text-2xl text-center">ورود به پنل مدیریت</CardTitle>
+            <CardDescription className="text-center">
+              برای دسترسی به پنل، وارد شوید.
+            </CardDescription>
+          </CardHeader>
+          <CardContent>
+            <form onSubmit={handleLogin} className="space-y-4">
+              <div className="space-y-2">
+                <Label htmlFor="login-user">نام کاربری</Label>
+                <Input
+                  id="login-user"
+                  required
+                  value={loginAttempt.user}
+                  onChange={(e) => setLoginAttempt({ ...loginAttempt, user: e.target.value })}
+                />
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="login-pass">رمز عبور</Label>
+                <Input
+                  id="login-pass"
+                  type="password"
+                  required
+                  value={loginAttempt.pass}
+                  onChange={(e) => setLoginAttempt({ ...loginAttempt, pass: e.target.value })}
+                />
+              </div>
+              {error && (
+                <Alert variant="destructive">
+                  <AlertDescription>{error}</AlertDescription>
+                </Alert>
+              )}
+              <Button type="submit" className="w-full">
+                ورود
+              </Button>
+            </form>
+          </CardContent>
+        </Card>
+      </div>
+    );
+  }
+
 
   return (
     <>
@@ -256,8 +381,28 @@ export function AdminPanel() {
                 <span>تغییر قیمت‌ها</span>
               </SidebarMenuButton>
             </SidebarMenuItem>
+            <SidebarMenuItem>
+              <SidebarMenuButton
+                isActive={activeView === 'security'}
+                onClick={() => setActiveView('security')}
+                tooltip="تنظیمات امنیتی"
+              >
+                <ShieldCheck />
+                <span>امنیت</span>
+              </SidebarMenuButton>
+            </SidebarMenuItem>
           </SidebarMenu>
         </SidebarContent>
+         <SidebarHeader className="border-t">
+          <SidebarMenu>
+            <SidebarMenuItem>
+              <SidebarMenuButton onClick={handleLogout} tooltip="خروج">
+                <LogOut />
+                <span>خروج</span>
+              </SidebarMenuButton>
+            </SidebarMenuItem>
+          </SidebarMenu>
+        </SidebarHeader>
       </Sidebar>
 
       <main
@@ -270,6 +415,7 @@ export function AdminPanel() {
         >
           {activeView === 'dashboard' && <DashboardContent />}
           {activeView === 'prices' && <PriceManagementContent />}
+          {activeView === 'security' && <SecurityContent credentials={credentials} setCredentials={setCredentials} />}
         </div>
       </main>
     </>
