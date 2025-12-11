@@ -1,9 +1,8 @@
 import type { Metadata } from 'next';
 import './globals.css';
 import { Toaster } from '@/components/ui/toaster';
-import { Header } from '@/components/layout/Header';
-import { Footer } from '@/components/layout/Footer';
 import { CartProvider } from '@/context/CartProvider';
+import { SidebarProvider } from '@/components/ui/sidebar';
 
 export const metadata: Metadata = {
   title: 'فروشگاه ایده ال قطعه موتور',
@@ -25,12 +24,12 @@ export default function RootLayout({
       </head>
       <body className="font-body antialiased">
         <CartProvider>
-          <div className="flex min-h-screen flex-col">
-            <Header />
-            <main className="flex-grow">{children}</main>
-            <Footer />
-          </div>
-          <Toaster />
+          <SidebarProvider>
+            <div className="flex min-h-screen flex-col">
+              {children}
+            </div>
+            <Toaster />
+          </SidebarProvider>
         </CartProvider>
       </body>
     </html>

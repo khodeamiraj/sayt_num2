@@ -1,5 +1,4 @@
 import Link from 'next/link';
-import { ShoppingCart } from 'lucide-react';
 import { CartSheet } from '@/components/cart/CartSheet';
 
 export function Header() {
