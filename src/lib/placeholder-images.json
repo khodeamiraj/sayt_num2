@@ -1,3 +1,94 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "seat-1",
+      "description": "Valve seat for engine",
+      "imageUrl": "https://images.unsplash.com/photo-1709630998847-b573cfd70346?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8dmFsdmUlMjBzZWF0fGVufDB8fHx8MTc2NTQ3MDIwMXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "valve seat"
+    },
+    {
+      "id": "seat-2",
+      "description": "Valve seat for engine",
+      "imageUrl": "https://images.unsplash.com/photo-1707055039205-fa22e7612874?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHx2YWx2ZSUyMHNlYXR8ZW58MHx8fHwxNzY1NDcwMjAxfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "valve seat"
+    },
+    {
+      "id": "seat-3",
+      "description": "Valve seat for engine",
+      "imageUrl": "https://images.unsplash.com/photo-1609007490825-aa5fc7dd8855?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHx2YWx2ZSUyMHNlYXR8ZW58MHx8fHwxNzY1NDcwMjAxfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "valve seat"
+    },
+    {
+      "id": "guide-1",
+      "description": "Valve guide for engine",
+      "imageUrl": "https://images.unsplash.com/photo-1625464659832-8acde32a2d6f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHx2YWx2ZSUyMGd1aWRlfGVufDB8fHx8MTc2NTQ3MDIwMXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "valve guide"
+    },
+    {
+      "id": "guide-2",
+      "description": "Valve guide for engine",
+      "imageUrl": "https://images.unsplash.com/photo-1642426312369-6e7c09aed7b9?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHx2YWx2ZSUyMGd1aWRlfGVufDB8fHx8MTc2NTQ3MDIwMXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "valve guide"
+    },
+    {
+      "id": "guide-3",
+      "description": "Valve guide for engine",
+      "imageUrl": "https://images.unsplash.com/photo-1725916631310-4d7cdf815079?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHx2YWx2ZSUyMGd1aWRlfGVufDB8fHx8MTc2NTQ3MDIwMXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "valve guide"
+    },
+    {
+      "id": "shim-1",
+      "description": "Engine shim",
+      "imageUrl": "https://images.unsplash.com/photo-1688701108480-0db760644684?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxlbmdpbmUlMjBzaGltfGVufDB8fHx8MTc2NTQ3MDIwMXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "engine shim"
+    },
+    {
+      "id": "cylinder-head-1",
+      "description": "Cylinder head for engine",
+      "imageUrl": "https://images.unsplash.com/photo-1530248809527-ee069dc8373a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8Y3lsaW5kZXIlMjBoZWFkfGVufDB8fHx8MTc2NTQ3MDIwMXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "cylinder head"
+    },
+    {
+      "id": "cylinder-head-2",
+      "description": "Cylinder head for engine",
+      "imageUrl": "https://images.unsplash.com/photo-1716535276617-d3f7bf05d3c3?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxjeWxpbmRlciUyMGhlYWR8ZW58MHx8fHwxNzY1NDcwMjAxfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "cylinder head"
+    },
+    {
+      "id": "seat-4",
+      "description": "Valve seat for engine",
+      "imageUrl": "https://images.unsplash.com/photo-1658970871263-2f382b75505b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHx2YWx2ZSUyMHNlYXR8ZW58MHx8fHwxNzY1NDcwMjAxfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "valve seat"
+    },
+    {
+      "id": "seat-5",
+      "description": "Valve seat for engine",
+      "imageUrl": "https://images.unsplash.com/photo-1658970871263-2f382b75505b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHx2YWx2ZSUyMHNlYXR8ZW58MHx8fHwxNzY1NDcwMjAxfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "valve seat"
+    },
+    {
+      "id": "seat-6",
+      "description": "Valve seat for engine",
+      "imageUrl": "https://images.unsplash.com/photo-1606231495909-73c86d43ed0c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHx2YWx2ZSUyMHNlYXR8ZW58MHx8fHwxNzY1NDcwMjAxfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "valve seat"
+    },
+    {
+      "id": "guide-4",
+      "description": "Valve guide for engine",
+      "imageUrl": "https://images.unsplash.com/photo-1700604430621-b7cb34f5bed3?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHx2YWx2ZSUyMGd1aWRlfGVufDB8fHx8MTc2NTQ3MDIwMXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "valve guide"
+    },
+    {
+      "id": "guide-5",
+      "description": "Valve guide for engine",
+      "imageUrl": "https://images.unsplash.com/photo-1530475278652-5d941f9daa08?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8dmFsdmUlMjBndWlkZXxlbnwwfHx8fDE3NjU0NzAyMDF8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "valve guide"
+    },
+    {
+      "id": "guide-6",
+      "description": "Valve guide for engine",
+      "imageUrl": "https://images.unsplash.com/photo-1625464733950-f05c0a7bbee7?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHx2YWx2ZSUyMGd1aWRlfGVufDB8fHx8MTc2NTQ3MDIwMXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "valve guide"
+    }
+  ]
 }
