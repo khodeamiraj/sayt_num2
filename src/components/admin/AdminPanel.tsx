@@ -441,7 +441,7 @@ export function AdminPanel() {
       </Button>
       
       {isLoggedIn && (
-        <>
+        <div className="fixed inset-0 z-40 flex">
           <Sidebar 
             side="left" 
             collapsible={isMobile ? "offcanvas" : "icon"} 
@@ -451,21 +451,17 @@ export function AdminPanel() {
           </Sidebar>
 
           <main
-            className={`transition-all duration-300 ease-in-out ${
+            className={`transition-transform duration-300 ease-in-out flex-grow overflow-auto ${
               isMobile
-                ? openMobile
-                  ? 'fixed inset-0 z-40 bg-background overflow-y-auto'
-                  : 'hidden'
+                ? ''
                 : open
-                ? 'ml-0 md:ml-[18rem]' // Margin when sidebar is open on desktop
-                : 'ml-0 md:ml-16'   // Margin when sidebar is collapsed on desktop
-            } flex-grow`}
+                ? 'ml-0 md:ml-[16rem]'
+                : 'ml-0 md:ml-16'
+            }`}
           >
-            {(isMobile && openMobile || !isMobile) &&
-                <AdminContent activeView={activeView} credentials={credentials} setCredentials={setCredentials} />
-            }
+             <AdminContent activeView={activeView} credentials={credentials} setCredentials={setCredentials} />
           </main>
-        </>
+        </div>
       )}
     </>
   );
