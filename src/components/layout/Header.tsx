@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { CartSheet } from '@/components/cart/CartSheet';
 import { AdminPanel } from '../admin/AdminPanel';
+import { InstallPwaButton } from '../InstallPwaButton';
 
 export function Header() {
   return (
@@ -10,6 +11,7 @@ export function Header() {
           فروشگاه ایده ال قطعه موتور
         </Link>
         <nav className="flex items-center gap-2">
+          <InstallPwaButton />
           <CartSheet />
           <AdminPanel />
         </nav>
@@ -17,5 +19,3 @@ export function Header() {
     </header>
   );
 }
-
-    
