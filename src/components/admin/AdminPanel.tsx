@@ -9,7 +9,7 @@ import {
   SidebarMenuItem,
   SidebarMenuButton,
   SidebarTrigger,
-  useSidebar,
+  SidebarProvider,
 } from '@/components/ui/sidebar';
 import {
   LineChart,
