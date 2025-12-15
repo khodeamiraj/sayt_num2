@@ -92,6 +92,18 @@ function DashboardContent() {
             </p>
           </CardContent>
         </Card>
+         <Card>
+          <CardHeader className="flex flex-row items-center justify-between pb-2">
+            <CardTitle className="text-sm font-medium">موجودی انبار</CardTitle>
+            <Users className="h-4 w-4 text-muted-foreground" />
+          </CardHeader>
+          <CardContent>
+            <div className="text-2xl font-bold">۵۶۷</div>
+            <p className="text-xs text-muted-foreground">
+              تعداد کل محصولات
+            </p>
+          </CardContent>
+        </Card>
       </div>
 
       <Card>
@@ -128,7 +140,11 @@ function DashboardContent() {
                           ? 'secondary'
                           : 'outline'
                       }
-                      className="bg-green-100 text-green-800"
+                      className={
+                        order.status === 'تکمیل شده' ? 'bg-green-100 text-green-800' : 
+                        order.status === 'در حال پردازش' ? 'bg-yellow-100 text-yellow-800' :
+                        'bg-blue-100 text-blue-800'
+                      }
                     >
                       {order.status}
                     </Badge>
@@ -146,6 +162,7 @@ function DashboardContent() {
 function PriceManagementContent() {
   const [products, setProducts] = useState<Product[]>(initialProducts);
   const [editablePrices, setEditablePrices] = useState<Record<string, string>>({});
+  const { toast } = useToast();
 
   const handlePriceChange = (id: string, value: string) => {
     setEditablePrices(prev => ({ ...prev, [id]: value }));
@@ -153,12 +170,22 @@ function PriceManagementContent() {
 
   const handlePriceSave = (id: string) => {
     const newPrice = parseFloat(editablePrices[id]);
-    if (!isNaN(newPrice)) {
+    if (!isNaN(newPrice) && newPrice >= 0) {
       setProducts(prevProducts =>
         prevProducts.map(p => (p.id === id ? { ...p, price: newPrice } : p))
       );
       const { [id]: _, ...rest } = editablePrices;
       setEditablePrices(rest);
+      toast({
+        title: "موفقیت",
+        description: "قیمت محصول با موفقیت به‌روزرسانی شد.",
+      });
+    } else {
+      toast({
+        variant: "destructive",
+        title: "خطا",
+        description: "لطفا یک قیمت معتبر وارد کنید.",
+      });
     }
   };
 
@@ -227,11 +254,22 @@ function SecurityContent({
 }) {
   const [newUsername, setNewUsername] = useState(credentials.user);
   const [newPassword, setNewPassword] = useState('');
+  const [confirmPassword, setConfirmPassword] = useState('');
   const { toast } = useToast();
 
   const handleSave = () => {
+    if (newPassword && newPassword !== confirmPassword) {
+      toast({
+        variant: 'destructive',
+        title: 'خطا',
+        description: 'رمزهای عبور جدید با هم مطابقت ندارند.',
+      });
+      return;
+    }
+
     setCredentials({ user: newUsername, pass: newPassword || credentials.pass });
     setNewPassword('');
+    setConfirmPassword('');
     toast({
       title: 'موفقیت',
       description: 'نام کاربری و رمز عبور با موفقیت به‌روزرسانی شد.',
@@ -246,7 +284,7 @@ function SecurityContent({
           نام کاربری و رمز عبور خود را در این بخش تغییر دهید.
         </CardDescription>
       </CardHeader>
-      <CardContent className="space-y-4">
+      <CardContent className="space-y-4 max-w-md">
         <div className="space-y-2">
           <Label htmlFor="username">نام کاربری جدید</Label>
           <Input
@@ -265,25 +303,23 @@ function SecurityContent({
             placeholder="برای تغییر، رمز جدید را وارد کنید"
           />
         </div>
+         <div className="space-y-2">
+          <Label htmlFor="confirm-password">تکرار رمز عبور جدید</Label>
+          <Input
+            id="confirm-password"
+            type="password"
+            value={confirmPassword}
+            onChange={(e) => setConfirmPassword(e.target.value)}
+            placeholder="رمز عبور جدید را دوباره وارد کنید"
+          />
+        </div>
         <Button onClick={handleSave}>ذخیره تغییرات</Button>
       </CardContent>
     </Card>
   );
 }
 
-const AdminContent = ({ activeView, credentials, setCredentials }: { activeView: string, credentials: any, setCredentials: any }) => {
-  return (
-    <div className="bg-muted/40 p-4 sm:p-8 flex-grow overflow-auto">
-      {activeView === 'dashboard' && <DashboardContent />}
-      {activeView === 'prices' && <PriceManagementContent />}
-      {activeView === 'security' && <SecurityContent credentials={credentials} setCredentials={setCredentials} />}
-    </div>
-  );
-};
-
-
 export function AdminPanel() {
-  const { isMobile, open, setOpen, openMobile, setOpenMobile } = useSidebar();
   const [activeView, setActiveView] = useState('dashboard');
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [showLogin, setShowLogin] = useState(false);
@@ -297,11 +333,6 @@ export function AdminPanel() {
       setIsLoggedIn(true);
       setShowLogin(false);
       setError('');
-      if(isMobile) {
-        setOpenMobile(true);
-      } else {
-        setOpen(true);
-      }
     } else {
       setError('نام کاربری یا رمز عبور اشتباه است.');
     }
@@ -309,28 +340,31 @@ export function AdminPanel() {
 
   const handleLogout = () => {
     setIsLoggedIn(false);
-    if(isMobile) {
-      setOpenMobile(false);
-    } else {
-      setOpen(false);
+    setActiveView('dashboard');
+  };
+
+  const handleTriggerClick = () => {
+    if (!isLoggedIn) {
+      setShowLogin(true);
     }
-  }
+  };
 
-  const handlePanelToggle = () => {
-      if (!isLoggedIn) {
-          setShowLogin(true);
-      } else {
-        if(isMobile) {
-          setOpenMobile(!openMobile);
-        } else {
-          setOpen(!open);
-        }
-      }
-  }
-
+  const renderContent = () => {
+    switch (activeView) {
+      case 'dashboard':
+        return <DashboardContent />;
+      case 'prices':
+        return <PriceManagementContent />;
+      case 'security':
+        return <SecurityContent credentials={credentials} setCredentials={setCredentials} />;
+      default:
+        return <DashboardContent />;
+    }
+  };
+  
   if (showLogin && !isLoggedIn) {
     return (
-      <div className="fixed inset-0 bg-background/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+      <div className="fixed inset-0 z-50 flex items-center justify-center bg-background/80 backdrop-blur-sm p-4">
         <Card className="w-full max-w-sm">
           <CardHeader>
             <CardTitle className="text-2xl text-center">ورود به پنل مدیریت</CardTitle>
@@ -364,96 +398,96 @@ export function AdminPanel() {
                   <AlertDescription>{error}</AlertDescription>
                 </Alert>
               )}
-              <Button type="submit" className="w-full">
-                ورود
-              </Button>
-              <Button type="button" variant="outline" className="w-full" onClick={() => setShowLogin(false)}>
-                انصراف
-              </Button>
+              <div className="flex flex-col gap-2">
+                <Button type="submit" className="w-full">
+                  ورود
+                </Button>
+                <Button type="button" variant="outline" className="w-full" onClick={() => setShowLogin(false)}>
+                  انصراف
+                </Button>
+              </div>
             </form>
           </CardContent>
         </Card>
       </div>
     );
   }
-  
-  const AdminSidebarContent = (
-      <>
-        <SidebarHeader>
-          <div className="flex items-center gap-2">
-            <SidebarTrigger className="text-foreground" />
-            <h2 className="text-lg font-semibold text-foreground">
-              پنل مدیریت
-            </h2>
-          </div>
-        </SidebarHeader>
-        <SidebarContent>
-          <SidebarMenu>
-            <SidebarMenuItem>
-              <SidebarMenuButton
-                isActive={activeView === 'dashboard'}
-                onClick={() => setActiveView('dashboard')}
-                tooltip="آمار سفارش‌ها"
-              >
-                <LineChart />
-                <span>آمار سفارش‌ها</span>
-              </SidebarMenuButton>
-            </SidebarMenuItem>
-            <SidebarMenuItem>
-              <SidebarMenuButton
-                isActive={activeView === 'prices'}
-                onClick={() => setActiveView('prices')}
-                tooltip="تغییر قیمت‌ها"
-              >
-                <DollarSign />
-                <span>تغییر قیمت‌ها</span>
-              </SidebarMenuButton>
-            </SidebarMenuItem>
-            <SidebarMenuItem>
-              <SidebarMenuButton
-                isActive={activeView === 'security'}
-                onClick={() => setActiveView('security')}
-                tooltip="تنظیمات امنیتی"
-              >
-                <ShieldCheck />
-                <span>امنیت</span>
-              </SidebarMenuButton>
-            </SidebarMenuItem>
-          </SidebarMenu>
-        </SidebarContent>
-         <SidebarHeader className="border-t">
-          <SidebarMenu>
-            <SidebarMenuItem>
-              <SidebarMenuButton onClick={handleLogout} tooltip="خروج">
-                <LogOut />
-                <span>خروج</span>
-              </SidebarMenuButton>
-            </SidebarMenuItem>
-          </SidebarMenu>
-        </SidebarHeader>
-      </>
-  );
+
+  if (isLoggedIn) {
+    return (
+      <div className="fixed inset-0 z-50 bg-background">
+        <SidebarProvider>
+            <Sidebar side="right" collapsible="icon" variant="sidebar">
+                <SidebarHeader>
+                    <div className="flex items-center gap-2 justify-between">
+                        <h2 className="text-lg font-semibold text-foreground px-2">
+                        پنل مدیریت
+                        </h2>
+                        <SidebarTrigger className="text-foreground" />
+                    </div>
+                </SidebarHeader>
+                <SidebarContent>
+                <SidebarMenu>
+                    <SidebarMenuItem>
+                    <SidebarMenuButton
+                        isActive={activeView === 'dashboard'}
+                        onClick={() => setActiveView('dashboard')}
+                        tooltip="داشبورد"
+                    >
+                        <LineChart />
+                        <span>داشبورد</span>
+                    </SidebarMenuButton>
+                    </SidebarMenuItem>
+                    <SidebarMenuItem>
+                    <SidebarMenuButton
+                        isActive={activeView === 'prices'}
+                        onClick={() => setActiveView('prices')}
+                        tooltip="مدیریت قیمت‌ها"
+                    >
+                        <DollarSign />
+                        <span>مدیریت قیمت‌ها</span>
+                    </SidebarMenuButton>
+                    </SidebarMenuItem>
+                    <SidebarMenuItem>
+                    <SidebarMenuButton
+                        isActive={activeView === 'security'}
+                        onClick={() => setActiveView('security')}
+                        tooltip="تنظیمات امنیتی"
+                    >
+                        <ShieldCheck />
+                        <span>امنیت</span>
+                    </SidebarMenuButton>
+                    </SidebarMenuItem>
+                </SidebarMenu>
+                </SidebarContent>
+                <SidebarHeader className="border-t">
+                <SidebarMenu>
+                    <SidebarMenuItem>
+                    <SidebarMenuButton onClick={handleLogout} tooltip="خروج">
+                        <LogOut />
+                        <span>خروج</span>
+                    </SidebarMenuButton>
+                    </SidebarMenuItem>
+                </SidebarMenu>
+                </SidebarHeader>
+            </Sidebar>
+            <main className="flex-1 p-4 sm:p-6 lg:p-8 overflow-y-auto">
+              <div className="md:hidden mb-4">
+                  <SidebarTrigger className="text-foreground" />
+              </div>
+              {renderContent()}
+            </main>
+        </SidebarProvider>
+      </div>
+    );
+  }
 
   return (
-    <>
-      <Button onClick={handlePanelToggle} size="icon" variant="ghost" className="relative">
-         {isLoggedIn ? <PanelLeft className="h-6 w-6" /> : <Settings className="h-6 w-6" />}
-      </Button>
-      
-      {isLoggedIn && (
-        <div className="fixed inset-0 z-40 flex h-full w-full bg-background">
-          <Sidebar 
-            side="left" 
-            collapsible={isMobile ? "offcanvas" : "icon"} 
-            variant="sidebar"
-          >
-            {AdminSidebarContent}
-          </Sidebar>
-
-          <AdminContent activeView={activeView} credentials={credentials} setCredentials={setCredentials} />
-        </div>
-      )}
-    </>
+    <Button onClick={handleTriggerClick} size="icon" variant="ghost">
+      <Settings className="h-6 w-6" />
+      <span className="sr-only">باز کردن پنل مدیریت</span>
+    </Button>
   );
 }
 
+    

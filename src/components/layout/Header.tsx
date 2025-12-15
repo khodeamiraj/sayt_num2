@@ -10,10 +10,12 @@ export function Header() {
           فروشگاه ایده ال قطعه موتور
         </Link>
         <nav className="flex items-center gap-2">
-          <AdminPanel />
           <CartSheet />
+          <AdminPanel />
         </nav>
       </div>
     </header>
   );
 }
+
+    
