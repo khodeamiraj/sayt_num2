@@ -273,7 +273,7 @@ function SecurityContent({
 
 const AdminContent = ({ activeView, credentials, setCredentials }: { activeView: string, credentials: any, setCredentials: any }) => {
   return (
-    <div className="bg-muted/40 p-4 sm:p-8 min-h-screen w-full">
+    <div className="bg-muted/40 p-4 sm:p-8 flex-grow overflow-auto">
       {activeView === 'dashboard' && <DashboardContent />}
       {activeView === 'prices' && <PriceManagementContent />}
       {activeView === 'security' && <SecurityContent credentials={credentials} setCredentials={setCredentials} />}
@@ -441,30 +441,19 @@ export function AdminPanel() {
       </Button>
       
       {isLoggedIn && (
-        <div className="fixed inset-0 z-40 flex">
+        <div className="fixed inset-0 z-40 flex h-full w-full bg-background">
           <Sidebar 
             side="left" 
             collapsible={isMobile ? "offcanvas" : "icon"} 
-            variant="floating"
+            variant="sidebar"
           >
             {AdminSidebarContent}
           </Sidebar>
 
-          <main
-            className={`transition-transform duration-300 ease-in-out flex-grow overflow-auto ${
-              isMobile
-                ? ''
-                : open
-                ? 'ml-0 md:ml-[16rem]'
-                : 'ml-0 md:ml-16'
-            }`}
-          >
-             <AdminContent activeView={activeView} credentials={credentials} setCredentials={setCredentials} />
-          </main>
+          <AdminContent activeView={activeView} credentials={credentials} setCredentials={setCredentials} />
         </div>
       )}
     </>
   );
 }
 
-    
