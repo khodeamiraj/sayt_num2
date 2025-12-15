@@ -299,7 +299,7 @@ export function AdminPanel() {
   const [activeView, setActiveView] = useState('dashboard');
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [showLogin, setShowLogin] = useState(false);
-  const [credentials, setCredentials] = useState({ user: 'admin', pass: 'admin5561' });
+  const [credentials, setCredentials] = useState({ user: '12345678', pass: '12345678' });
   const [loginAttempt, setLoginAttempt] = useState({ user: '', pass: '' });
   const [error, setError] = useState('');
 
@@ -479,5 +479,3 @@ export function AdminPanel() {
     </>
   );
 }
-
-    
