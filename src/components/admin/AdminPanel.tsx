@@ -272,20 +272,8 @@ function SecurityContent({
 }
 
 const AdminContent = ({ activeView, credentials, setCredentials }: { activeView: string, credentials: any, setCredentials: any }) => {
-  const { isMobile } = useSidebar();
-  
-  if (isMobile) {
-    return (
-      <div className="bg-muted/40 p-4 min-h-screen">
-        {activeView === 'dashboard' && <DashboardContent />}
-        {activeView === 'prices' && <PriceManagementContent />}
-        {activeView === 'security' && <SecurityContent credentials={credentials} setCredentials={setCredentials} />}
-      </div>
-    );
-  }
-
   return (
-    <div className="bg-muted/40 p-4 sm:p-8 min-h-screen">
+    <div className="bg-muted/40 p-4 sm:p-8 min-h-screen w-full">
       {activeView === 'dashboard' && <DashboardContent />}
       {activeView === 'prices' && <PriceManagementContent />}
       {activeView === 'security' && <SecurityContent credentials={credentials} setCredentials={setCredentials} />}
@@ -451,31 +439,36 @@ export function AdminPanel() {
       <Button onClick={handlePanelToggle} size="icon" variant="ghost" className="relative">
          {isLoggedIn ? <PanelLeft className="h-6 w-6" /> : <Settings className="h-6 w-6" />}
       </Button>
-      {isLoggedIn && (
-        <Sidebar 
-          side="left" 
-          collapsible={isMobile ? "offcanvas" : "icon"} 
-          variant="floating"
-        >
-          {AdminSidebarContent}
-        </Sidebar>
-      )}
-
-      {isLoggedIn && open && !isMobile && (
-         <main
-            className={`fixed inset-0 z-30 transition-all duration-300 ease-in-out ${
-            open ? 'mr-0 md:mr-[18rem]' : 'mr-0 md:mr-16'
-            } flex-grow`}
-        >
-          <AdminContent activeView={activeView} credentials={credentials} setCredentials={setCredentials} />
-        </main>
-      )}
       
-      {isLoggedIn && isMobile && openMobile && (
-         <div className="fixed inset-0 z-40 bg-background overflow-y-auto">
-             <AdminContent activeView={activeView} credentials={credentials} setCredentials={setCredentials} />
-         </div>
+      {isLoggedIn && (
+        <>
+          <Sidebar 
+            side="left" 
+            collapsible={isMobile ? "offcanvas" : "icon"} 
+            variant="floating"
+          >
+            {AdminSidebarContent}
+          </Sidebar>
+
+          <main
+            className={`transition-all duration-300 ease-in-out ${
+              isMobile
+                ? openMobile
+                  ? 'fixed inset-0 z-40 bg-background overflow-y-auto'
+                  : 'hidden'
+                : open
+                ? 'ml-0 md:ml-[18rem]' // Margin when sidebar is open on desktop
+                : 'ml-0 md:ml-16'   // Margin when sidebar is collapsed on desktop
+            } flex-grow`}
+          >
+            {(isMobile && openMobile || !isMobile) &&
+                <AdminContent activeView={activeView} credentials={credentials} setCredentials={setCredentials} />
+            }
+          </main>
+        </>
       )}
     </>
   );
 }
+
+    
