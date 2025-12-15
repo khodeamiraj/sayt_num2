@@ -8,6 +8,7 @@ import { FirebaseProvider } from '@/firebase';
 export const metadata: Metadata = {
   title: 'فروشگاه ایده ال قطعه موتور',
   description: 'فروش آنلاین قطعات خودرو',
+  manifest: '/manifest.json',
 };
 
 export default function RootLayout({
