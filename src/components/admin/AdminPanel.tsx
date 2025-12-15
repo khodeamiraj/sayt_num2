@@ -417,6 +417,7 @@ export function AdminPanel() {
     return (
       <div className="fixed inset-0 z-50 bg-background">
         <SidebarProvider>
+          <div className="flex h-full">
             <Sidebar side="right" collapsible="icon" variant="sidebar">
                 <SidebarHeader>
                     <div className="flex items-center gap-2 justify-between">
@@ -471,12 +472,13 @@ export function AdminPanel() {
                 </SidebarMenu>
                 </SidebarHeader>
             </Sidebar>
-            <main className="flex-1 p-4 sm:p-6 lg:p-8 overflow-y-auto">
+            <main className="flex-1 p-4 sm:p-6 lg:p-8 overflow-y-auto h-screen">
               <div className="md:hidden mb-4">
                   <SidebarTrigger className="text-foreground" />
               </div>
               {renderContent()}
             </main>
+          </div>
         </SidebarProvider>
       </div>
     );
@@ -489,5 +491,3 @@ export function AdminPanel() {
     </Button>
   );
 }
-
-    
