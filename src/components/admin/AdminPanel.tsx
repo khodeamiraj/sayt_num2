@@ -55,7 +55,7 @@ const orders = [
 function DashboardContent() {
   return (
     <div className="grid gap-6">
-      <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
+      <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
         <Card>
           <CardHeader className="flex flex-row items-center justify-between pb-2">
             <CardTitle className="text-sm font-medium">مجموع درآمد</CardTitle>
@@ -89,18 +89,6 @@ function DashboardContent() {
             <div className="text-2xl font-bold">۱۲,۳۴۵</div>
             <p className="text-xs text-muted-foreground">
               +۵.۲٪ نسبت به روز گذشته
-            </p>
-          </CardContent>
-        </Card>
-         <Card>
-          <CardHeader className="flex flex-row items-center justify-between pb-2">
-            <CardTitle className="text-sm font-medium">موجودی انبار</CardTitle>
-            <Users className="h-4 w-4 text-muted-foreground" />
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold">۵۶۷</div>
-            <p className="text-xs text-muted-foreground">
-              تعداد کل محصولات
             </p>
           </CardContent>
         </Card>
