@@ -3,6 +3,10 @@
 import type { Product } from '@/lib/types';
 import { useToast } from '@/hooks/use-toast';
 import React, { createContext, useContext, useState, ReactNode, useEffect } from 'react';
+import { ToastAction } from '@/components/ui/toast';
+import Link from 'next/link';
+import { Button } from '@/components/ui/button';
+
 
 export interface CartItem extends Product {
   quantity: number;
@@ -25,7 +29,7 @@ const CartContext = createContext<CartContextType | undefined>(undefined);
 export const CartProvider = ({ children }: { children: ReactNode }) => {
   const [cartItems, setCartItems] = useState<CartItem[]>([]);
   const [isCartOpen, setIsCartOpen] = useState(false);
-  const { toast } = useToast();
+  const { toast, dismiss } = useToast();
 
   useEffect(() => {
     // This effect ensures state is only loaded on the client
@@ -52,11 +56,22 @@ export const CartProvider = ({ children }: { children: ReactNode }) => {
       }
       return [...prevItems, { ...product, quantity: 1 }];
     });
-    toast({
+    
+    const { id } = toast({
       title: 'محصول به سبد خرید اضافه شد',
       description: product.name,
+      duration: 5000,
+      action: (
+        <div className="flex flex-col gap-2 w-full">
+            <ToastAction asChild altText="مشاهده سبد خرید" onClick={() => setIsCartOpen(true)}>
+                <Button className="w-full" variant="default">مشاهده سبد خرید</Button>
+            </ToastAction>
+            <ToastAction asChild altText="ادامه خرید" onClick={() => dismiss(id)}>
+                <Button className="w-full" variant="outline">ادامه خرید</Button>
+            </ToastAction>
+        </div>
+      ),
     });
-    setIsCartOpen(true);
   };
 
   const removeFromCart = (productId: string) => {
